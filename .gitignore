@@ -1,0 +1,17 @@
+# Build artifacts
+target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Never commit tokens or secrets
+# Use environment variables or a local-only config file instead
+*.secret
+.env

